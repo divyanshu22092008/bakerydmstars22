@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const createApp = require('../app');
+const createApp = require('../create-app');
 const seed = require('../seed');
 
 test('order se delivery tak + security checks', { timeout: 300000 }, async (t) => {

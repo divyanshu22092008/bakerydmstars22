@@ -35,4 +35,4 @@ HTTPS + `NODE_ENV=production` + strong `JWT_SECRET`, paid map tile provider (zya
 ETA seedhi doori se andaaza hai, road route nahi. Live tracking ek server instance ke liye hai.
 
 ## Folder
-`server.js` start · `app.js` API · `models.js` database · `seed.js` demo data · `public/` website · `test/` tests · `PROMPT.md` project prompt
+`server.js` start · `create-app.js` API · `models.js` database · `seed.js` demo data · `public/` website · `test/` tests · `PROMPT.md` project prompt
