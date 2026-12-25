@@ -1,10 +1,11 @@
 require('dotenv').config({ quiet: true });
 const crypto = require('crypto');
+const express = require('express');
 const mongoose = require('mongoose');
-const createApp = require('./app');
+const createApp = require('./create-app');
 const seed = require('./seed');
 
-const app = createApp();
+const app = express();
 let dbPromise = null;
 
 function connectDB(uri) {
@@ -19,17 +20,16 @@ function connectDB(uri) {
   return dbPromise;
 }
 
-const handler = async (req, res) => {
-  if (req.url && req.url.startsWith('/api')) {
-    try {
-      await connectDB(process.env.MONGODB_URI);
-    } catch (err) {
-      console.error('MongoDB connection error:', err.message);
-      return res.status(500).json({ error: 'Database connection failed' });
-    }
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB(process.env.MONGODB_URI);
+    next();
+  } catch (err) {
+    console.error('MongoDB connection error:', err.message);
+    res.status(500).json({ error: 'Database connection failed' });
   }
-  return app(req, res);
-};
+});
+app.use(createApp());
 
 if (!process.env.VERCEL && require.main === module) {
   (async () => {
@@ -50,4 +50,4 @@ if (!process.env.VERCEL && require.main === module) {
   })().catch((e) => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = handler;
+module.exports = app;
